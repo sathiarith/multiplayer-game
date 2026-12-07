@@ -24,7 +24,14 @@ updates:
     schedule:
       interval: weekly
 
+  # A new major version of a database needs its data dumped and restored, and
+  # CI moved to the same version, so those are planned stories, not updates.
   - package-ecosystem: docker-compose
     directories: ["/", "/deploy"]
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "redis"
+        update-types: ["version-update:semver-major"]
