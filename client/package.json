@@ -26,5 +26,8 @@
     "@testing-library/user-event": "^14.6.14",
     "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.1"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
   }
 }
