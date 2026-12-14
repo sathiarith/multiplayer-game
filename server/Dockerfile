@@ -4,13 +4,13 @@
 
 # Stage 1: production dependencies only. Copying just the package files first
 # means this step is reused from cache until package-lock.json changes.
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS deps
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS deps
 WORKDIR /app/server
 COPY server/package.json server/package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
 
 # Stage 2: the image that runs. No build tools, no dev dependencies, no tests.
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3001
